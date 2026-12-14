@@ -364,7 +364,8 @@
     <div class="step done-wrap" id="step-6">
       <div class="done-icon">Recorded</div>
       <h2 style="font-family:'Source Serif 4',serif;font-size:22px;margin:0 0 10px;">Thank you, that is everything.</h2>
-      <p class="lede" style="margin-bottom:0;">Send your responses to your advisor below. Nothing is stored anywhere else. This page only hands off your summary. It goes to your email app or clipboard.</p>
+      <p class="lede">Nothing is stored anywhere else. This page only hands off your summary.</p>
+      <p class="lede" style="margin-bottom:0;">The email button opens your mail app. It fills in a draft for you. You still have to press send. If nothing opens, use Copy summary. Then paste it into a new email. Send it to <strong id="advisorEmailDisplay"></strong>.</p>
       <div class="summary-box" id="summaryBox"></div>
       <div class="actions">
         <button class="btn-primary" id="btnMail">Email my responses to my advisor</button>
@@ -391,6 +392,7 @@
   "use strict";
 
   var ADVISOR_EMAIL = "psquant83@gmail.com"; // update to the practice's actual outreach inbox
+  document.getElementById("advisorEmailDisplay").textContent = ADVISOR_EMAIL;
 
   var DIMENSIONS = [
     {
@@ -682,12 +684,25 @@
     return { total: total, band: band, flagged: flagged };
   }
 
+  function plainText(s) {
+    return s
+      .replace(/&#8377;/g, "Rs.")
+      .replace(/&ndash;/g, "-")
+      .replace(/&amp;/g, "and")
+      .replace(/[‘’]/g, "'")
+      .replace(/[“”]/g, '"');
+  }
+
   function buildSummary() {
     var name = document.getElementById("f-name").value.trim();
     var email = document.getElementById("f-email").value.trim();
     var phone = document.getElementById("f-phone").value.trim();
     var result = computeScore();
 
+    // Kept short on purpose. A long mailto body can silently fail to
+    // open on some mail handlers, so this holds only the answers
+    // themselves, not the full question wording (the advisor has
+    // that in Module 03A already).
     var lines = [];
     lines.push("Risk willingness questionnaire: Module 03A, self assessment summary");
     lines.push("");
@@ -696,22 +711,18 @@
     if (phone) lines.push("Phone: " + phone);
     lines.push("");
     ALL_ITEMS.forEach(function(item){
-      var plain = item.prompt
-        .replace(/&#8377;/g, "Rs.")
-        .replace(/&amp;/g, "and")
-        .replace(/[‘’]/g, "'")
-        .replace(/[“”]/g, '"');
-      lines.push(item.id.toUpperCase() + ". " + plain);
-      lines.push("Answer (" + answers[item.id] + " of 5): " + item.options[answers[item.id] - 1]);
-      lines.push("");
+      var chosen = plainText(item.options[answers[item.id] - 1]);
+      lines.push(item.id.toUpperCase() + " (" + answers[item.id] + "/5): " + chosen);
     });
     lines.push("");
     lines.push("Weighted score: " + result.total.toFixed(1) + " / 47.5");
     lines.push("Indicative band: " + result.band);
     if (result.flagged) {
       lines.push("");
-      lines.push("CONSISTENCY FLAG: Q7/Q11 (reverse-scored) disagree with Q1 by more than 1 point.");
-      lines.push("Please discuss this directly with the client before finalizing the band (Module 03A §3A.4).");
+      lines.push("CONSISTENCY FLAG: Q7 and Q11 disagree with Q1.");
+      lines.push("The gap is more than 1 point.");
+      lines.push("Discuss this with the client first.");
+      lines.push("See Module 03A, section 3A.4.");
     }
 
     var text = lines.join("\n");
@@ -723,7 +734,7 @@
   document.getElementById("btnMail").addEventListener("click", function(){
     var subject = "Risk willingness responses, " + (window.__summaryName || "client");
     var body = window.__summaryText || "";
-    var url = "mailto:" + encodeURIComponent(ADVISOR_EMAIL) +
+    var url = "mailto:" + ADVISOR_EMAIL +
       "?subject=" + encodeURIComponent(subject) +
       "&body=" + encodeURIComponent(body);
     window.location.href = url;
