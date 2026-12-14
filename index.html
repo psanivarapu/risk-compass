@@ -83,7 +83,6 @@
   .lede{
     color:var(--ink-soft);
     font-size:15.5px;
-    max-width:54ch;
     margin:0 0 4px;
   }
   .lede + .lede{ margin-top:10px; }
@@ -323,8 +322,8 @@
 
   <div class="eyebrow">Scheme suitability intake &middot; risk willingness</div>
   <h1>Risk Compass</h1>
-  <p class="lede">Eleven short questions on how you would react to market ups and downs, the same kind of input that sits behind the riskometer on a fund's factsheet, just pointed at you instead of the product.</p>
-  <p class="lede">This records how you feel about risk, not how much risk your finances can actually take on; your advisor combines this with the rest of your situation before any scheme is discussed. Takes about 5 minutes.</p>
+  <p class="lede">Eleven short questions about market ups and downs. It works like the riskometer on a factsheet. But it measures you, not the product.</p>
+  <p class="lede">This records how you feel about risk. It does not measure your risk capacity. Your advisor adds that separately. This takes about five minutes.</p>
 
   <div class="progress">
     <div class="progress-track" id="progressTrack"></div>
@@ -365,13 +364,13 @@
     <div class="step done-wrap" id="step-6">
       <div class="done-icon">Recorded</div>
       <h2 style="font-family:'Source Serif 4',serif;font-size:22px;margin:0 0 10px;">Thank you, that is everything.</h2>
-      <p class="lede" style="margin-bottom:0;">Send your responses to your advisor below. Nothing is stored anywhere else; this page only hands the summary to your own email app or clipboard.</p>
+      <p class="lede" style="margin-bottom:0;">Send your responses to your advisor below. Nothing is stored anywhere else. This page only hands off your summary. It goes to your email app or clipboard.</p>
       <div class="summary-box" id="summaryBox"></div>
       <div class="actions">
         <button class="btn-primary" id="btnMail">Email my responses to my advisor</button>
         <button class="btn-ghost" id="btnCopy">Copy summary instead</button>
       </div>
-      <div class="copied-flag" id="copiedFlag">Copied; paste it into an email or WhatsApp to your advisor.</div>
+      <div class="copied-flag" id="copiedFlag">Copied. Paste it into an email or WhatsApp.</div>
     </div>
 
     <div class="nav" id="navRow">
@@ -382,7 +381,7 @@
   </div>
 
   <footer class="note">
-    This questionnaire assesses your attitude toward investment risk only. It does not, on its own, determine what you should invest in; that depends on your goals, time horizon, and overall financial situation, reviewed with your advisor. Mutual fund investments are subject to market risk.
+    This questionnaire assesses your attitude toward investment risk only. It does not decide what to buy. That depends on your goals and horizon. It also depends on your finances. Your advisor reviews all of this with you. Mutual fund investments are subject to market risk.
   </footer>
 
 </div>
@@ -399,7 +398,7 @@
       items: [
         {
           id: "q1",
-          prompt: "Imagine you invested &#8377;1,00,000 in a mutual fund and six months later it is worth &#8377;80,000, purely due to market movement; the fund itself has not changed. What would you do?",
+          prompt: "Imagine you invested &#8377;1,00,000 in a fund. Six months later it is worth &#8377;80,000. This drop is only due to the market. The fund itself has not changed. What would you do?",
           options: [
             "Sell the entire investment immediately",
             "Sell a part of it to reduce exposure",
@@ -410,18 +409,18 @@
         },
         {
           id: "q2",
-          prompt: "If that same &#8377;20,000 loss still had not recovered after 2 years, how would you feel?",
+          prompt: "That same &#8377;20,000 loss has not recovered. Two years have passed. How would you feel?",
           options: [
-            "Very anxious; I would have exited well before this",
-            "Uncomfortable, and I would seriously consider exiting now",
-            "Concerned but willing to wait a bit longer",
-            "Not particularly worried; I expected this could happen",
-            "Unconcerned; this is normal for long-term investing"
+            "Very anxious. I would have exited earlier.",
+            "Uncomfortable. I would seriously consider exiting now.",
+            "Concerned, but willing to wait longer.",
+            "Not particularly worried. I expected this.",
+            "Unconcerned. This is normal long-term investing."
           ]
         },
         {
           id: "q3",
-          prompt: "If a sudden market crash wiped out 30% of your portfolio's value in a single month, your first instinct would be to:",
+          prompt: "A sudden crash wipes out 30% of your portfolio. This happens within a single month. What is your first instinct?",
           options: [
             "Exit the market for safer options",
             "Reduce equity exposure significantly",
@@ -437,24 +436,24 @@
       items: [
         {
           id: "q4",
-          prompt: "How would you describe your experience with market-linked investments (shares, equity mutual funds, etc.)?",
+          prompt: "How much experience do you have investing? This includes shares and mutual funds.",
           options: [
-            "No experience; this would be my first",
+            "No experience. This would be my first.",
             "Less than 2 years",
             "2&ndash;5 years",
             "5&ndash;10 years",
-            "10+ years, across multiple market cycles including at least one major downturn"
+            "10+ years, including at least one downturn"
           ]
         },
         {
           id: "q5",
-          prompt: "Based on that experience (or your expectation, if none), how comfortable are you with the ups and downs of market-linked investing?",
+          prompt: "How comfortable are you with market swings? Base this on experience, or your expectation.",
           options: [
-            "Very uncomfortable; I avoid checking during volatile periods",
-            "Somewhat uncomfortable; volatility affects my mood and sleep",
-            "Neutral; I notice it, but it does not drive my decisions",
-            "Fairly comfortable; I accept it as part of investing",
-            "Very comfortable; I actively watch for opportunities during volatility"
+            "Very uncomfortable. I avoid checking during volatility.",
+            "Somewhat uncomfortable. It affects my mood and sleep.",
+            "Neutral. I notice it, nothing more.",
+            "Fairly comfortable. It is part of investing.",
+            "Very comfortable. I watch for opportunities."
           ]
         }
       ]
@@ -464,18 +463,18 @@
       items: [
         {
           id: "q6",
-          prompt: "“I am willing to accept significant year-to-year fluctuation in my investment's value in exchange for potentially higher returns over the long term.”",
+          prompt: "“I accept big swings for higher long-term returns.”",
           options: ["Strongly disagree", "Disagree", "Neutral", "Agree", "Strongly agree"]
         },
         {
           id: "q7",
-          prompt: "“I would rather earn a lower but fixed, predictable return than risk a variable return that could be higher or lower.”",
+          prompt: "“I prefer a fixed, predictable return over risk.”",
           options: ["Strongly disagree", "Disagree", "Neutral", "Agree", "Strongly agree"],
           reverse: true
         },
         {
           id: "q8",
-          prompt: "If offered a fixed deposit guaranteeing 7%/year, or a market-linked investment averaging ~12%/year but which could lose money in some years, I would choose:",
+          prompt: "A fixed deposit guarantees 7% per year. A market fund might average 12% per year. But it could lose money some years. Which would you choose?",
           options: [
             "The fixed deposit, definitely",
             "Probably the fixed deposit",
@@ -493,22 +492,22 @@
           id: "q9",
           prompt: "Which would bother you more?",
           options: [
-            "Losing money on an investment that turned out too risky for me, much more",
-            "Losing money, somewhat more",
+            "Losing money on a too-risky pick. Much more.",
+            "Losing money. Somewhat more bother.",
             "Both equally",
-            "Missing out on gains from playing too safe, somewhat more",
-            "Missing out on gains from playing too safe, much more"
+            "Missing gains from playing safe. Somewhat more.",
+            "Missing gains from playing safe. Much more."
           ]
         },
         {
           id: "q10",
-          prompt: "Overall, how would you rate your own tolerance for investment risk?",
+          prompt: "Overall, how do you rate your risk tolerance?",
           options: [
-            "Very low; I avoid risk entirely",
+            "Very low. I avoid risk entirely.",
             "Low",
             "Moderate",
             "High",
-            "Very high; I actively seek high risk, high return opportunities"
+            "Very high. I seek high risk and reward."
           ]
         }
       ]
@@ -518,7 +517,7 @@
       items: [
         {
           id: "q11",
-          prompt: "“If my investments fell by 20% or more in a short period, I would most likely want to exit immediately rather than wait it out.”",
+          prompt: "“A 20% drop would make me exit immediately.”",
           options: ["Strongly disagree", "Disagree", "Neutral", "Agree", "Strongly agree"],
           reverse: true,
           excludeFromSum: true
@@ -624,7 +623,9 @@
       if (el) el.hidden = (i !== idx);
     }
     document.getElementById("navRow").style.display = (idx === TOTAL_STEPS) ? "none" : "flex";
-    document.getElementById("btnBack").disabled = (idx === 0);
+    var backBtn = document.getElementById("btnBack");
+    backBtn.disabled = (idx === 0);
+    backBtn.style.visibility = (idx === 0) ? "hidden" : "visible";
     document.getElementById("btnNext").textContent = (idx === TOTAL_STEPS - 1) ? "Finish" : "Continue";
     var notice0 = document.getElementById("notice-0");
     if (notice0) notice0.classList.remove("show");
@@ -688,7 +689,7 @@
     var result = computeScore();
 
     var lines = [];
-    lines.push("Risk willingness questionnaire, Module 03A; self assessment summary");
+    lines.push("Risk willingness questionnaire: Module 03A, self assessment summary");
     lines.push("");
     lines.push("Name: " + name);
     if (email) lines.push("Email: " + email);
